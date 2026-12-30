@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"os/exec"
@@ -28,21 +29,21 @@ func resetTerminal() {
 	// Using explicit commands to satisfy gosec G204 requirements
 
 	// Reset terminal to sane state
-	cmd1 := exec.Command("stty", "sane") // #nosec G204 - command is hardcoded
+	cmd1 := exec.CommandContext(context.Background(), "stty", "sane") // #nosec G204 - command is hardcoded
 	cmd1.Stdin = os.Stdin
 	cmd1.Stdout = os.Stdout
 	cmd1.Stderr = os.Stderr
 	_ = cmd1.Run() // Ignore errors as this is best effort cleanup
 
 	// Enable echo
-	cmd2 := exec.Command("stty", "echo") // #nosec G204 - command is hardcoded
+	cmd2 := exec.CommandContext(context.Background(), "stty", "echo") // #nosec G204 - command is hardcoded
 	cmd2.Stdin = os.Stdin
 	cmd2.Stdout = os.Stdout
 	cmd2.Stderr = os.Stderr
 	_ = cmd2.Run() // Ignore errors as this is best effort cleanup
 
 	// Enable canonical mode
-	cmd3 := exec.Command("stty", "icanon") // #nosec G204 - command is hardcoded
+	cmd3 := exec.CommandContext(context.Background(), "stty", "icanon") // #nosec G204 - command is hardcoded
 	cmd3.Stdin = os.Stdin
 	cmd3.Stdout = os.Stdout
 	cmd3.Stderr = os.Stderr
@@ -154,8 +155,8 @@ func showGameOverScreen(brd *types.Board) {
 	fmt.Printf("%sPress %sENTER%s to exit...%s\n", types.ColorWhite, types.ColorGreen, types.ColorWhite, types.ColorReset)
 
 	// Wait for Enter key to exit gracefully
-	var input string
-	_, _ = fmt.Scanln(&input) // Explicitly ignore both return values to satisfy linters
+	var line string
+	_, _ = fmt.Scanln(&line) // Explicitly ignore both return values to satisfy linters
 }
 
 func main() {
